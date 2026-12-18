@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block body %}
+
+<div class="theory-container">
+
+<div class="theory-card">
+
+<h2>♻️ Real-Time Waste Sorting in Recycling Plants Using YOLO</h2>
+
+<p>
+🌍 <strong>Real-Time Waste Sorting using Artificial Intelligence</strong> is an
+advanced smart recycling solution that automatically identifies and classifies
+different types of waste materials using computer vision technology.
+By integrating deep learning models like YOLO (You Only Look Once),
+the system can detect recyclable materials such as plastic bottles,
+metal containers, paper items, and organic waste directly from
+video streams in real time.
+</p>
+
+<p>
+📷 The system captures images or video frames from cameras installed
+in recycling plants or waste collection systems. Each frame is analyzed
+using a trained YOLO object detection model that recognizes different
+objects based on their visual features. Once detected, the system
+draws bounding boxes around waste items and labels them with their
+corresponding categories such as plastic, paper, metal, or organic waste.
+</p>
+
+<p>
+🤖 Intelligent automation significantly improves the efficiency of
+waste management. Instead of relying on manual sorting, the AI model
+instantly identifies recyclable materials and assists automated
+sorting machines or conveyor belt systems to separate waste items
+into appropriate recycling bins.
+</p>
+
+<p>
+🏭 This technology is widely useful in modern recycling plants,
+smart cities, garbage collection centers, and environmental
+monitoring systems. By automating waste classification,
+the system helps reduce landfill waste, improve recycling
+rates, and minimize environmental pollution.
+</p>
+
+<p>
+⚙️ Although AI-based waste detection systems are highly effective,
+challenges still exist such as overlapping waste objects,
+different lighting conditions, and variations in object shapes.
+Researchers continue to improve detection accuracy by training
+models on larger datasets and optimizing real-time performance
+for industrial environments.
+</p>
+
+<p>
+🌱 Ultimately, AI-powered waste sorting systems contribute
+to sustainable development by supporting eco-friendly
+waste management practices and helping build cleaner
+and smarter cities for the future.
+</p>
+
+<div class="btn-area">
+<a class="btn" href="{{ url_for('index') }}">🏠 Return to Home Page</a>
+</div>
+
+</div>
+
+</div>
+
+<style>
+
+body{
+background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+font-family:'Segoe UI',sans-serif;
+color:#f3f4f6;
+padding:40px;
+}
+
+/* Center container */
+
+.theory-container{
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* Card */
+
+.theory-card{
+background:rgba(0,0,0,0.65);
+padding:35px;
+border-radius:18px;
+max-width:950px;
+box-shadow:0 0 25px rgba(0,255,150,0.2);
+backdrop-filter:blur(8px);
+animation:fadeIn 1s ease-in-out;
+}
+
+/* Heading */
+
+.theory-card h2{
+font-size:2rem;
+text-align:center;
+margin-bottom:25px;
+color:#86efac;
+text-shadow:0 0 14px rgba(34,197,94,0.7);
+}
+
+/* Paragraph */
+
+.theory-card p{
+font-size:1.12rem;
+line-height:1.8;
+margin-bottom:18px;
+color:#e5e7eb;
+}
+
+/* Button */
+
+.btn-area{
+text-align:center;
+margin-top:25px;
+}
+
+.btn{
+background:linear-gradient(90deg,#16a34a,#22c55e);
+color:white;
+padding:12px 24px;
+border-radius:10px;
+text-decoration:none;
+font-size:1rem;
+transition:all .3s;
+box-shadow:0 0 15px rgba(34,197,94,0.4);
+}
+
+.btn:hover{
+transform:scale(1.08);
+background:linear-gradient(90deg,#15803d,#16a34a);
+box-shadow:0 0 25px rgba(34,197,94,0.8);
+}
+
+/* Animation */
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+</style>
+
+{% endblock %}
