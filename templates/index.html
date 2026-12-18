@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block body %}
+
+<div class="card main-card">
+
+    <h1 class="main-title">♻️ Real-Time Waste Sorting in Recycling Plants Using YOLO 🤖</h1>
+
+    <p class="subtitle">
+        An intelligent computer vision system that automatically detects and classifies
+        different types of waste materials in real-time to improve recycling efficiency
+        and reduce manual sorting efforts.
+    </p>
+
+    <div class="btn-group">
+        <a class="btn big" href="{{ url_for('theory') }}">
+            📘 Waste Detection Theory
+        </a>
+
+        <a class="btn big" href="{{ url_for('detection_menu') }}">
+            🎥 Start Waste Detection
+        </a>
+    </div>
+
+</div>
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Segoe UI';
+    background: url('{{ url_for("static", filename="inp3.jpg") }}') no-repeat center center fixed;
+    background-size:cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+/* CARD */
+
+.main-card{
+    width:800px;
+    text-align:center;
+    padding:50px;
+    border-radius:18px;
+    background:rgba(0,0,0,0.65);
+    backdrop-filter:blur(8px);
+    box-shadow:0 0 40px rgba(0,0,0,0.6);
+}
+
+/* TITLE */
+
+.main-title{
+    font-size:32px;
+    font-weight:bold;
+    margin-bottom:15px;
+
+    background:linear-gradient(90deg,#22c55e,#4ade80,#16a34a);
+    -webkit-background-clip:text;
+    color:transparent;
+
+    text-shadow:0 0 12px rgba(34,197,94,0.6);
+}
+
+/* SUBTITLE */
+
+.subtitle{
+    font-size:16px;
+    color:#e5e7eb;
+    margin-bottom:35px;
+    line-height:1.6;
+}
+
+/* BUTTONS */
+
+.btn-group{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+
+.btn{
+    padding:14px 26px;
+    text-decoration:none;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:600;
+    background:#16a34a;
+    color:white;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#15803d;
+    transform:scale(1.08);
+    box-shadow:0 0 15px #22c55e;
+}
+
+</style>
+
+{% endblock %}
