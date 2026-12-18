@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block body %}
+
+<div style="display:flex; gap:20px;">
+
+<div style="flex:3;">
+
+<h2>📡 Live Waste Detection</h2>
+
+<img id="stream" src="" style="width:100%; border-radius:10px;">
+
+<div style="margin-top:20px;">
+<button id="startBtn" class="btn">▶ Start</button>
+<button id="stopBtn" class="btn secondary">⏹ Stop</button>
+
+<a href="{{ url_for('detection_menu') }}" class="btn menu">
+🔙 Return Detection Menu
+</a>
+
+</div>
+
+</div>
+
+<div style="flex:1; background:rgba(0,0,0,0.6); padding:15px; border-radius:10px;">
+
+<h3>♻ Detected Recyclable Objects</h3>
+
+<ul id="objectList"></ul>
+
+</div>
+
+</div>
+
+
+<style>
+
+.btn{
+background:#2563eb;
+color:white;
+padding:10px 18px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+text-decoration:none;
+display:inline-block;
+margin-right:8px;
+}
+
+.secondary{
+background:#6b7280;
+}
+
+.menu{
+background:#16a34a;
+}
+
+.menu:hover{
+background:#15803d;
+}
+
+</style>
+
+
+<script>
+
+const img = document.getElementById("stream")
+
+const list = document.getElementById("objectList")
+
+document.getElementById("startBtn").onclick = function(){
+
+fetch("/start_stream",{
+method:"POST",
+headers:{'Content-Type':'application/x-www-form-urlencoded'},
+body:"source=live"
+})
+
+.then(r=>r.json())
+.then(res=>{
+if(res.ok){
+img.src="/video_feed?source=live"
+updateObjects()
+}
+})
+
+}
+
+
+document.getElementById("stopBtn").onclick = function(){
+
+fetch("/stop_stream",{method:"POST"})
+
+img.src=""
+
+}
+
+
+function updateObjects(){
+
+setInterval(()=>{
+
+fetch("/detected_objects")
+.then(r=>r.json())
+.then(data=>{
+
+list.innerHTML=""
+
+data.forEach(obj=>{
+
+let li=document.createElement("li")
+
+li.innerText=obj
+
+list.appendChild(li)
+
+})
+
+})
+
+},2000)
+
+}
+
+</script>
+
+{% endblock %}

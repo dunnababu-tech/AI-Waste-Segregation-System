@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+
+{% block body %}
+
+<div style="display:flex; gap:20px; align-items:flex-start;">
+
+<!-- LEFT SIDE : VIDEO -->
+<div style="flex:3;">
+
+<div class="card">
+
+<h2>🎥 Detecting on Uploaded Video</h2>
+
+<div class="row">
+<div style="flex:1; text-align:center;">
+<img id="stream" src="" alt="detection stream"
+style="border-radius:10px; box-shadow:0 0 10px rgba(255,255,255,0.4);" />
+</div>
+</div>
+
+<div class="controls">
+
+<button id="startBtn" class="btn">▶ Start</button>
+
+<button id="stopBtn" class="btn secondary">⏹ Stop</button>
+
+<a class="btn" href="{{ url_for('detection_menu') }}">
+🔙 Return Detection Menu
+</a>
+
+<a class="btn secondary" href="{{ url_for('upload_detect') }}">
+📁 Detect Another
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- RIGHT SIDE : DETECTED OBJECTS -->
+<div style="flex:1;">
+
+<div style="background:rgba(0,0,0,0.65);
+padding:20px;
+border-radius:12px;
+color:#fef3c7;">
+
+<h3 style="margin-bottom:10px;">♻ Detected Waste Objects</h3>
+
+<ul id="objectList"
+style="list-style:none; padding-left:0;"></ul>
+
+<p style="font-size:0.9rem;color:#d1d5db;">
+Detected recyclable items will appear here.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<style>
+
+body{
+background:url('{{ url_for("static", filename="store.png") }}')
+no-repeat center center fixed;
+background-size:cover;
+color:#f3f4f6;
+}
+
+.btn{
+background:#2563eb;
+color:#fff;
+padding:12px 20px;
+border-radius:8px;
+text-decoration:none;
+margin:6px;
+display:inline-block;
+transition:all 0.3s ease;
+border:none;
+cursor:pointer;
+}
+
+.btn:hover{
+background:#1e40af;
+transform:scale(1.05);
+}
+
+.btn.secondary{
+background:#6b7280;
+}
+
+.btn.secondary:hover{
+background:#4b5563;
+}
+
+#objectList li{
+padding:6px 10px;
+background:#1f2937;
+margin-bottom:6px;
+border-radius:6px;
+color:#f9fafb;
+}
+
+</style>
+
+
+<script>
+
+const filename = "{{ filename }}";
+
+const startBtn = document.getElementById('startBtn');
+const stopBtn = document.getElementById('stopBtn');
+const img = document.getElementById('stream');
+const list = document.getElementById("objectList");
+
+
+function startStream(){
+
+fetch("/start_stream",{
+method:"POST",
+headers:{'Content-Type':'application/x-www-form-urlencoded'},
+body:"source=uploaded&filename="+encodeURIComponent(filename)
+})
+
+.then(r=>r.json())
+
+.then(res=>{
+
+if(res.ok){
+
+img.src="/video_feed?source=uploaded&filename="+encodeURIComponent(filename);
+
+startObjectUpdates();
+
+}else{
+
+alert("❌ Could not start: "+(res.error || "unknown"));
+
+}
+
+});
+
+}
+
+
+function stopStream(){
+
+fetch("/stop_stream",{method:"POST"})
+.then(r=>r.json())
+.then(res=>{
+
+img.src="";
+
+});
+
+}
+
+
+function startObjectUpdates(){
+
+setInterval(()=>{
+
+fetch("/detected_objects")
+
+.then(res=>res.json())
+
+.then(data=>{
+
+list.innerHTML="";
+
+data.forEach(obj=>{
+
+let li=document.createElement("li");
+
+li.innerText=obj;
+
+list.appendChild(li);
+
+});
+
+});
+
+},2000);
+
+}
+
+
+startBtn.onclick=startStream;
+stopBtn.onclick=stopStream;
+
+</script>
+
+{% endblock %}
